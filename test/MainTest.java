@@ -1,4 +1,6 @@
+
 import java.beans.Transient;
+import java.util.Random;
 
 import org.junit.*;
 
@@ -7,7 +9,6 @@ import org.junit.*;
  */
 public class MainTest {
     // Tests to be added...
-
 
     //// TEST CASES FOR LIC 0
     @Test
@@ -119,7 +120,6 @@ public class MainTest {
         }
         
     }
-
  
     //// TEST CASES FOR LIC 5
 

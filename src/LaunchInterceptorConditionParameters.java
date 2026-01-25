@@ -68,6 +68,7 @@ public class LaunchInterceptorConditionParameters {
         this.RADIUS2 = RADIUS2;
         this.AREA2 = AREA2;
     }
+<<<<<<< HEAD
     
     /**
      * Launch Interceptor Condition 0
@@ -117,6 +118,10 @@ public class LaunchInterceptorConditionParameters {
     }
 
     /*
+=======
+
+    /**
+>>>>>>> 5d9affb (LIC 1)
      * Launch Interceptor Condition 1
      * @return True iff there exists 3 consecutive points that cannot all be contained within or on a circle of radius RADIUS1
      */
