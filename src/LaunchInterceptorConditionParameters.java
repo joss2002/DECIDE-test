@@ -68,6 +68,32 @@ public class LaunchInterceptorConditionParameters {
         this.RADIUS2 = RADIUS2;
         this.AREA2 = AREA2;
     }
+    
+    /**
+     * Launch Interceptor Condition 0
+     * 
+     * Verifies if there exists at least one set of two consecutive 
+     * data points that are at a distance greater than length LENGTH1 apart
+     * 
+     * @param planarPointAmount Number of planar points
+     * @param planarPoints Planar points array
+     *
+     * @return True iff at least one set of 2 consecutive data points that are a distance greater than length LENGTH1 apart
+     */
+    public boolean doesTwoConsecutivePointsFurtherThanLength1(int planarPointAmount, Point[] planarPoints){
+        // Check all consecutive points
+        for (int point = 1; point < planarPointAmount; point++){
+            double deltaX = planarPoints[point].getX() - planarPoints[point-1].getX();
+            double deltaY = planarPoints[point].getY() - planarPoints[point-1].getY();
+            double distance = (deltaX * deltaX) + (deltaY * deltaY);
+            
+            // Compare the squared distance rather than taking square root
+            double distance_required = this.LENGTH1 * this.LENGTH1;
+
+            if (distance > distance_required) return true;
+        }
+        return false;
+    }
 
     /**
      * Launch Interceptor Condition 0
@@ -86,6 +112,59 @@ public class LaunchInterceptorConditionParameters {
             double distance_required = this.LENGTH1 * this.LENGTH1;
 
             if (distance > distance_required) return true;
+        }
+        return false;
+    }
+
+    /*
+     * Launch Interceptor Condition 1
+     * @return True iff there exists 3 consecutive points that cannot all be contained within or on a circle of radius RADIUS1
+     */
+    public boolean lic_1(int planarPointAmount, Point[] planarPoints) {
+
+        for (int i = 2; i < planarPointAmount; i++) {
+            // compare pairwise distances
+            for (int point1 = i-2; point1 <= i; point1++) {
+                for (int point2 = i-2; point2 <= i; point2++) {
+
+                    double deltaX = planarPoints[point1].getX() - planarPoints[point2].getX();
+                    double deltaY = planarPoints[point1].getY() - planarPoints[point2].getY();
+                    double distance = (deltaX*deltaX)+(deltaY*deltaY);
+
+                    // compare squared distances rather than taking square root
+                    double diameter_squared = RADIUS1*RADIUS1*4;
+
+                    if (distance > diameter_squared) return true;
+                }
+            }
+        }
+
+        // no points met conditions
+        return false;
+    }
+
+    /**
+     * Launch Interceptor Condition 5
+     *
+     * @param planarPoints the planar points
+     * @param planarPointAmount the number of planar points
+     * @return True if there exists at least one set of 2 consecutive data points such that the difference in x-coordinates is less than 0.
+     */
+    public static boolean lic5(Point[] planarPoints, int planarPointAmount) {
+
+        if(planarPointAmount < 2) {
+            return false;
+        }
+
+        for (int i = 0; i < planarPointAmount-1; i++) {
+            Point p1 = planarPoints[i];
+            Point p2 = planarPoints[i + 1];
+            double p1X = p1.getX();
+            double p2X = p2.getX();
+
+            if (p2X - p1X < 0) {
+                return true;
+            }
         }
         return false;
     }
