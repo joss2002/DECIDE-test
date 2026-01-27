@@ -364,6 +364,33 @@ public class LaunchInterceptorConditionParameters
     }
 
     /**
+     * Launch Interceptor Condition 11:
+     * Verifies if there exist at least one set of two data Points,
+     * separated by exactly G_PTS such that the x-coordinate of the
+     * second Point subtracted with the x-coordinate of the first
+     * Point is lesser than zero. This as a part of the LICs.
+     *
+     * @param planarPoints      - The array of Points to validate
+     * @param planarPointAmount - The amount of planar Points within the planarPoints array
+     *
+     * @return true if two points separated by G_PTS exists and their
+     *         difference is lesser than zero, otherwise false.
+     */
+    public boolean validateConsecutivePointsSeparation(int planarPointAmount, Point[] planarPoints)
+    {
+        if((planarPointAmount < 3) || (G_PTS < 1) || (G_PTS > (planarPointAmount - 2)))
+            return false;
+
+        for(int point = 0; point < planarPointAmount; point += (2 + G_PTS))
+        {
+            if((planarPoints[point + G_PTS + 1].getX() - planarPoints[point].getX()) < 0)
+                return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Launch Interceptor Condition 12:
      * Verify if there exists at least one set of 2 points
      * that are separated by K_PTS (exclusively)
