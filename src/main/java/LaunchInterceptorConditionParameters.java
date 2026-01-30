@@ -82,7 +82,7 @@ public class LaunchInterceptorConditionParameters
      *
      * @return True iff at least one set of 2 consecutive data points that are a distance greater than length LENGTH1 apart
      */
-    public boolean doesTwoConsecutivePointsFurtherThanLength1(int planarPointAmount, Point[] planarPoints)
+    public boolean lic0(int planarPointAmount, Point[] planarPoints)
     {
         if(LENGTH1 < 0)
             return false;
@@ -105,7 +105,7 @@ public class LaunchInterceptorConditionParameters
      * Launch Interceptor Condition 1
      * @return True iff there exists 3 consecutive points that cannot all be contained within or on a circle of radius RADIUS1
      */
-    public boolean lic_1(int planarPointAmount, Point[] planarPoints)
+    public boolean lic1(int planarPointAmount, Point[] planarPoints)
     {
         if(RADIUS1 < 0)
             return false;
@@ -147,7 +147,7 @@ public class LaunchInterceptorConditionParameters
      * @return true if there exists a set of three consecutive datapoints
      *          that meets the conditions and false otherwise.
      */
-    public boolean validateAngle(int planarPointAmount, Point[] planarPoints)
+    public boolean lic2(int planarPointAmount, Point[] planarPoints)
     {
         // Check if the array has enough elements
         if(planarPointAmount < 3)
@@ -195,7 +195,7 @@ public class LaunchInterceptorConditionParameters
      * @return true if there exists a set of three consecutive datapoints
      *          that meets the conditions and false otherwise.
      */
-    public boolean validateTriangleArea(int planarPointAmount, Point[] planarPoints)
+    public boolean lic3(int planarPointAmount, Point[] planarPoints)
     {
         if(AREA1 < 0)
             return false;
@@ -243,7 +243,7 @@ public class LaunchInterceptorConditionParameters
      * 
      * @return True iff there exists at least one set of Q_PTS consecutive data points that lie in more than QUADS quadrants
      */
-    public boolean validateQuadrants(int planarPointAmount, Point[] planarPoints) {
+    public boolean lic4(int planarPointAmount, Point[] planarPoints) {
 
         for (int i = Q_PTS-1; i < planarPointAmount; i++) {
 
@@ -277,7 +277,7 @@ public class LaunchInterceptorConditionParameters
      * @return True if there exists at least one set of 2 consecutive data points
      *         such that the difference in x-coordinates is less than 0.
      */
-    public boolean hasDecreasingConsecutivePoints(Point[] planarPoints, int planarPointAmount)
+    public boolean lic5(Point[] planarPoints, int planarPointAmount)
     {
         if (planarPointAmount < 2)
         {
@@ -311,7 +311,7 @@ public class LaunchInterceptorConditionParameters
      * @param planarPoints the array of 2D coordinates
      * @return true if the LIC6 condition is satisfied; false otherwise
      */
-    public boolean hasPointFarFromLine(int planarPointAmount, Point[] planarPoints)
+    public boolean lic6(int planarPointAmount, Point[] planarPoints)
     {
         if(planarPointAmount < N_PTS || 3 > N_PTS || DIST < 0)
         {
@@ -366,7 +366,7 @@ public class LaunchInterceptorConditionParameters
      * @return True if there exists at least one set of 2 data points separated
      *         by K_PTS exclusively have a distance larger than LENGTH1.
      */
-    public boolean doesPointsSeparatedByKFurtherThanLength1(Point[] planarPoints, int planarPointAmount)
+    public boolean lic7(Point[] planarPoints, int planarPointAmount)
     {
         if (planarPointAmount < 3 || K_PTS < 1 || K_PTS > (planarPointAmount - 2))
         {
@@ -400,7 +400,7 @@ public class LaunchInterceptorConditionParameters
      * 
      * @return true if the LIC13 condition is satisfied; false otherwise
      */
-    public boolean hasTripleNotContainedInRadius1Circle(int planarPointAmount, Point[] planarPoints)
+    public boolean lic8(int planarPointAmount, Point[] planarPoints)
     {
 
         if(planarPointAmount < 5 || A_PTS < 1 || B_PTS < 1 || (A_PTS + B_PTS) > (planarPointAmount - 3))
@@ -443,7 +443,7 @@ public class LaunchInterceptorConditionParameters
      * @return true if the points are separated by C_PTS and D_PTS as well as
      *         fulfilling the validateAngle() condition, otherwise false.
      */
-    public boolean validateAngleConsecutivePointsSeparation(int planarPointAmount, Point[] planarPoints)
+    public boolean lic9(int planarPointAmount, Point[] planarPoints)
     {
         if((planarPointAmount < 5) || (1 > C_PTS) || (1 > D_PTS) || ((C_PTS + D_PTS) > (planarPointAmount - 3)))
             return false;
@@ -456,7 +456,7 @@ public class LaunchInterceptorConditionParameters
 
             Point[] cornerPoints = {firstPoint, vertex, lastPoint};
 
-            if(validateAngle(cornerPoints.length, cornerPoints))
+            if(lic2(cornerPoints.length, cornerPoints))
                 return true;
         }
 
@@ -474,7 +474,7 @@ public class LaunchInterceptorConditionParameters
      * @param planarPoints the array of 2D coordinates
      * @return true if the LIC10 condition is satisfied; false otherwise
      */
-    public boolean hasLargeTriangleArea(int planarPointAmount, Point[] planarPoints)
+    public boolean lic10(int planarPointAmount, Point[] planarPoints)
     {
         if (planarPointAmount < 5 || E_PTS < 1 || F_PTS < 1 || (E_PTS + F_PTS) > (planarPointAmount - 3))
         {
@@ -515,7 +515,7 @@ public class LaunchInterceptorConditionParameters
      * @return true if two points separated by G_PTS exists and their
      *         difference is lesser than zero, otherwise false.
      */
-    public boolean validateConsecutivePointsSeparation(int planarPointAmount, Point[] planarPoints)
+    public boolean lic11(int planarPointAmount, Point[] planarPoints)
     {
         if((planarPointAmount < 3) || (G_PTS < 1) || (G_PTS > (planarPointAmount - 2)))
             return false;
@@ -542,7 +542,7 @@ public class LaunchInterceptorConditionParameters
      * @return True if there exists at least one set of 2 points separated by K_PTS
      *         exclusively that is longer than LENGTH1 but shorter than LENGHT2
      */
-    public boolean doesPointsSeparatedByKApartByRange(Point[] planarPoints, int planarPointAmount)
+    public boolean lic12(Point[] planarPoints, int planarPointAmount)
     {
         if (planarPointAmount < 3)
         {
@@ -579,7 +579,7 @@ public class LaunchInterceptorConditionParameters
      * 
      * @return true if the LIC13 condition is satisfied; false otherwise
      */
-    public boolean hasPointsThatFitCircleOfRadius2ButNotRadius1(int planarPointAmount, Point[] planarPoints)
+    public boolean lic13(int planarPointAmount, Point[] planarPoints)
     {
         if(planarPointAmount < 5)
         {
@@ -629,7 +629,7 @@ public class LaunchInterceptorConditionParameters
      * @param planarPoints the array of 2D coordinates
      * @return true if the LIC14 condition is satisfied; false otherwise
      */
-    public boolean hasTriangleAreaInRange(int planarPointAmount, Point[] planarPoints)
+    public boolean lic14(int planarPointAmount, Point[] planarPoints)
     {
         if (planarPointAmount < 5)
         {
